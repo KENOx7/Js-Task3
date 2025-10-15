@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js Task</title>
+    <style>
+        body{font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; color: #333;}
+        h1{font-size: 1.2em; margin-bottom: 10px;}
+        input{padding: 5px; margin-right: 5px; width: 80px;}
+        button{padding: 5px 10px;}
+        div{margin-bottom: 20px; padding: 10px; background: #fff; border-radius: 10px; box-shadow: 0 0 5px #00000020;}
+        p{margin-top: 10px; font-weight: bold;}
+    </style>
+</head>
+<body>
+
+    <div class="task1">
+        <h1>1-den N-e qeder olan ededlerin cemini tapin.</h1>
+        <input type="number" id="inp1">
+        <button onclick="ok1()">Hesabla</button>
+        <p id="p1"></p>
+    </div>
+
+    <div>
+        <h1>1-den N-e qeder olan Tek ve Cut ededleri tapin</h1>
+        <input type="number" id="inp2">
+        <button onclick="ok2()">Tek ve Cut ededleri tap</button>
+        <h1>Tek Ededler</h1>
+        <p id="p2t"></p>
+        <h1>Cut ededler</h1>
+        <p id="p2c"></p>
+    </div>
+
+    <h1>Vahid Muellimin tasklari</h1>
+
+    <div>
+        <h1>Geriye sayma</h1>
+        <input type="number" id="inp3">
+        <button onclick="ok3()">Hesabla</button>
+        <p id="p3"></p>
+    </div>
+
+    <div>
+        <h1>Artma araliqi</h1>
+        <input type="number" id="inp4">
+        <button onclick="ok4()">Hesabla</button>
+        <p id="p4"></p>
+    </div>
+
+    <div>
+        <h1>Artma araliqi 2</h1>
+        <input type="number" id="inp5">
+        <input type="number" id="inp55">
+        <button onclick="ok5()">Hesabla</button>
+        <p id="p5"></p>
+    </div>
+
+    <script>
+
+        function ok1(){
+            const inp1 = document.getElementById('inp1').value
+            const p1 = document.getElementById('p1')
+            let cem1=0
+
+            for (let i = 1; i <= inp1; i++) {
+                cem1+=i
+            }
+            p1.innerHTML='Cem: '+ cem1
+        }
+
+        function ok2(){
+            const inp2 = document.getElementById('inp2').value
+            const p2t = document.getElementById('p2t')
+            const p2c = document.getElementById('p2c')
+            let tek = ''
+            let cut = ''
+
+            for (let i = 1; i <= inp2; i++) {
+                if(i%2==0){
+                    cut+=i+' '
+                }else{
+                    tek+=i+' '
+                }
+                p2t.innerHTML=tek
+                p2c.innerHTML=cut
+            }
+        }
+
+        function ok3(){
+            const inp3 = document.getElementById('inp3').value
+            const p3 = document.getElementById('p3')
+            let ededler=''
+
+            for (let i = 1; i <= inp3; i++) {
+                ededler+=inp3-i+1
+                if(i!=inp3){
+                    ededler+=', '
+                }
+            }
+            p3.innerHTML=ededler
+        }
+
+        function ok4(){
+            const inp4 = Number(document.getElementById('inp4').value)
+            const p4 = document.getElementById('p4')
+            let ededler2=''
+
+            for (let i = 1; i <= 100; i+=inp4) {
+                if(i+inp4<=100){
+                    ededler2+=i+', '
+                }else{
+                    ededler2+=i
+                }
+                
+            }
+            p4.innerHTML=ededler2
+        }
+
+        function ok5(){
+            const inp5 = Number(document.getElementById('inp5').value)
+            const inp55 = Number(document.getElementById('inp55').value)
+            const p5 = document.getElementById('p5')
+            let ededler3=''
+
+            for (let i = 1; i <= inp5; i+=inp55) {
+                if(i+inp55<=inp5){
+                    ededler3+=i+', '
+                }else{
+                    ededler3+=i
+                }
+            }
+            p5.innerHTML=ededler3
+
+        }
+
+    </script>
+</body>
+</html>
